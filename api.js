@@ -47,6 +47,36 @@
   var JANELAS = { 1: [[480, 720], [810, 1080]], 2: [[480, 720], [810, 1080]], 3: [[480, 720], [810, 1080]],
     4: [[480, 720], [810, 1080]], 5: [[480, 720], [810, 1080]], 6: [[480, 720]] };
 
+  // O que o painel de demonstração (area-api.js) salvou neste navegador. Sem nada salvo, vale a tabela acima.
+  var CHAVE_DEMO = 'jd-demo-dados';
+  function demoGuardado() {
+    try {
+      var d = JSON.parse(localStorage.getItem(CHAVE_DEMO));
+      return d && Array.isArray(d.servicos) && Array.isArray(d.semana) ? d : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function minutos(hhmm) { var p = String(hhmm).split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+  function servicosDemo() {
+    var g = demoGuardado();
+    if (!g) return SERVICOS;
+    return g.servicos.filter(function (s) { return s.ativo !== false; }).map(function (s) {
+      return { id: slug(s.categoria, s.nome), categoria: s.categoria, nome: s.nome, preco: Number(s.preco), duracao: Number(s.duracao) };
+    });
+  }
+  function janelasDemo(data) {
+    var dow = new Date(data + 'T00:00:00Z').getUTCDay();
+    var g = demoGuardado();
+    if (!g) return JANELAS[dow] || [];
+    var especial = (g.diasDiferentes || []).filter(function (d) { return d.data === data; })[0];
+    if (especial) return especial.abre ? [[minutos(especial.abre), minutos(especial.fecha)]] : [];
+    var d = g.semana.filter(function (x) { return x.dia === dow; })[0];
+    if (!d || !d.aberto) return [];
+    if (!d.almoco) return [[minutos(d.abre), minutos(d.fecha)]];
+    return [[minutos(d.abre), minutos(d.almocoInicio)], [minutos(d.almocoFim), minutos(d.fecha)]];
+  }
+
   function esperar() { return new Promise(function (ok) { setTimeout(ok, 400 + Math.random() * 500); }); }
   function hhmm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
   function agoraRecife() {
@@ -67,17 +97,17 @@
       demo: true,
       config: async function () {
         await esperar();
-        return { ok: true, servicos: SERVICOS, whatsapp: '5587988321134', horizonte: 28 };
+        return { ok: true, servicos: servicosDemo(), whatsapp: '5587988321134', horizonte: 28 };
       },
       disponibilidade: async function (ids) {
         await esperar();
-        var itens = SERVICOS.filter(function (s) { return ids.indexOf(s.id) !== -1; });
+        var itens = servicosDemo().filter(function (s) { return ids.indexOf(s.id) !== -1; });
         var duracao = itens.reduce(function (t, s) { return t + s.duracao; }, 0);
         var agora = agoraRecife();
         var dias = [];
         for (var i = 0; i < 28; i++) {
           var data = somarDias(agora.data, i);
-          var janelas = JANELAS[new Date(data + 'T00:00:00Z').getUTCDay()] || [];
+          var janelas = janelasDemo(data);
           var horarios = [];
           janelas.forEach(function (j) {
             for (var m = j[0]; m + duracao <= j[1]; m += 30) {
@@ -95,7 +125,7 @@
         if (modo === 'ocupado') return { ok: false, erro: 'horario_indisponivel' };
         if (modo === 'limite') return { ok: false, erro: 'limite_telefone' };
         reservados[dados.data + ' ' + dados.hora] = true;
-        var itens = SERVICOS.filter(function (s) { return dados.servicos.indexOf(s.id) !== -1; });
+        var itens = servicosDemo().filter(function (s) { return dados.servicos.indexOf(s.id) !== -1; });
         return {
           ok: true,
           agendamento: {

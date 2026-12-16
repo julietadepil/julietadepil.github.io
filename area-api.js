@@ -42,6 +42,21 @@
     4: [[480, 720], [810, 1080]], 5: [[480, 720], [810, 1080]], 6: [[480, 720]] };
 
   function copia(x) { return JSON.parse(JSON.stringify(x)); }
+
+  // O que o painel de demonstração salva fica neste navegador; a página das clientes
+  // (api.js, modo demonstração) lê daqui. Mesmo nome de chave nos dois arquivos.
+  var CHAVE_DEMO = 'jd-demo-dados';
+  function lerDemoGuardado() {
+    try {
+      var d = JSON.parse(localStorage.getItem(CHAVE_DEMO));
+      return d && Array.isArray(d.servicos) && Array.isArray(d.semana) ? d : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function guardarDemo(servicos, semana, dias) {
+    try { localStorage.setItem(CHAVE_DEMO, JSON.stringify({ servicos: servicos, semana: semana, diasDiferentes: dias })); } catch (e) { /* sem armazenamento: fica só na memória */ }
+  }
   function esperar(valor) {
     return new Promise(function (ok) { setTimeout(function () { ok(copia(valor)); }, 250 + Math.random() * 350); });
   }
@@ -67,6 +82,12 @@
       return m;
     }, {}));
     var dias = [];
+    var guardado = lerDemoGuardado();
+    if (guardado) {
+      servicos = guardado.servicos;
+      semana = guardado.semana;
+      dias = (guardado.diasDiferentes || []).filter(function (d) { return d.data >= hoje; });
+    }
     // Uma cliente de exemplo no próximo dia útil, às 9h, para mostrar o aviso.
     var dataExemplo = R.somarDias(hoje, 1);
     while ([0, 6].indexOf(new Date(Date.parse(dataExemplo + 'T12:00:00Z')).getUTCDay()) !== -1) dataExemplo = R.somarDias(dataExemplo, 1);
@@ -84,6 +105,7 @@
       if (semChave(chave)) return esperar(INVALIDA);
       if (!confirmar && afetaExemplo(semana, novos)) return esperar({ ok: false, erro: 'tem_compromissos', compromissos: [exemplo] });
       dias = novos.filter(function (d) { return d.data >= hoje; }).sort(function (a, b) { return a.data < b.data ? -1 : 1; });
+      guardarDemo(servicos, semana, dias);
       return esperar({ ok: true });
     }
 
@@ -104,6 +126,7 @@
         var v = R.validarServicos(lista);
         if (!v.ok) return esperar({ ok: false, erro: 'dados_invalidos', mensagem: v.mensagem });
         servicos = v.servicos;
+        guardarDemo(servicos, semana, dias);
         return esperar({ ok: true });
       },
       salvarSemana: function (chave, nova, confirmar) {
@@ -112,6 +135,7 @@
         if (!v.ok) return esperar({ ok: false, erro: 'dados_invalidos', mensagem: v.mensagem });
         if (!confirmar && afetaExemplo(v.semana, dias)) return esperar({ ok: false, erro: 'tem_compromissos', compromissos: [exemplo] });
         semana = v.semana;
+        guardarDemo(servicos, semana, dias);
         return esperar({ ok: true });
       },
       salvarDia: function (chave, dia, confirmar) {

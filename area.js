@@ -591,7 +591,7 @@
     if (!api.demo) return;
     var faixa = document.createElement('div');
     faixa.className = 'faixa-demo';
-    faixa.textContent = 'Demonstração: nada é salvo de verdade. Senha de teste: 1234';
+    faixa.textContent = 'Demonstração: as mudanças valem só neste aparelho. Senha de teste: 1234';
     document.body.prepend(faixa);
   }
 
