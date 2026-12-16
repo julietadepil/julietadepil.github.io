@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Área da Julieta — Julieta Depil</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1d1a17">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icone-180.png">
+  <link rel="manifest" href="area.webmanifest">
+  <link rel="preload" href="fontes/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+</head>
+<body class="area">
+  <header class="a-topo">
+    <img class="a-topo__selo" src="img/selo-borboleta.svg" alt="" width="44" height="44">
+    <div>
+      <p class="a-topo__marca">Julieta Depil</p>
+      <p class="a-topo__nome">Área da Julieta</p>
+    </div>
+  </header>
+
+  <main class="a-conteudo" id="conteudo">
+
+    <!-- Carregando -->
+    <section class="a-tela" id="tela-carregando" aria-busy="true">
+      <p class="a-carregando" id="carregando-texto">Carregando…</p>
+      <button class="btn btn--ouro btn--largo" type="button" id="btn-tentar" hidden>Tentar de novo</button>
+    </section>
+
+    <!-- Entrar -->
+    <section class="a-tela" id="tela-entrar" hidden>
+      <h1 class="a-titulo" tabindex="-1">Entrar</h1>
+      <p class="a-dica">Digite a sua senha. Neste celular, você só precisa fazer isso uma vez.</p>
+      <form class="a-cartao" id="form-entrar" novalidate>
+        <label class="campo">
+          <span class="campo__rotulo">Senha</span>
+          <span class="a-senha">
+            <input class="campo__entrada" id="senha" name="senha" type="password" autocomplete="current-password" required>
+            <button class="a-olho" type="button" data-olho="senha" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+          </span>
+        </label>
+        <p class="aviso" id="aviso-entrar" role="alert" hidden></p>
+        <button class="btn btn--ouro btn--largo" id="btn-entrar" type="submit">Entrar</button>
+      </form>
+      <p class="a-links"><a href="./">Ver a página das clientes</a></p>
+    </section>
+
+    <!-- Início -->
+    <section class="a-tela" id="tela-inicio" hidden>
+      <h1 class="a-titulo" tabindex="-1">Olá, Julieta</h1>
+      <p class="a-dica">O que você quer fazer?</p>
+      <nav class="a-menu" aria-label="O que fazer">
+        <button class="a-menu__item" type="button" data-ir="fechar">
+          <span class="a-menu__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9.5 13.5l5 5M14.5 13.5l-5 5"/></svg>
+          </span>
+          <span><strong>Fechar um dia</strong><small>Folga, feriado ou férias</small></span>
+        </button>
+        <button class="a-menu__item" type="button" data-ir="abrir">
+          <span class="a-menu__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+          </span>
+          <span><strong>Abrir um dia ou mudar o horário de um dia</strong><small>Ex.: abrir num domingo, sair mais cedo</small></span>
+        </button>
+        <button class="a-menu__item" type="button" data-ir="semana">
+          <span class="a-menu__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          </span>
+          <span><strong>Horário da semana</strong><small>Os dias e horários de sempre</small></span>
+        </button>
+        <button class="a-menu__item" type="button" data-ir="servicos">
+          <span class="a-menu__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12.5V5.5A1.5 1.5 0 0 1 5.5 4h7l7.5 7.5-8.5 8.5z"/><circle cx="8.5" cy="8.5" r="1.4"/></svg>
+          </span>
+          <span><strong>Serviços e preços</strong><small>Valor e tempo de cada serviço</small></span>
+        </button>
+      </nav>
+
+      <h2 class="a-subtitulo">Dias diferentes</h2>
+      <p class="a-dica a-dica--pouca">Dias que você fechou ou abriu com outro horário.</p>
+      <ul class="a-dias" id="lista-dias"></ul>
+
+      <p class="a-links">
+        <a href="./" target="_blank" rel="noopener">Ver a página das clientes</a>
+        <button class="a-link" type="button" data-ir="senha">Trocar senha</button>
+        <button class="a-link" type="button" id="btn-sair">Sair</button>
+      </p>
+    </section>
+
+    <!-- Fechar um dia -->
+    <section class="a-tela" id="tela-fechar" hidden>
+      <button class="a-voltar" type="button" data-voltar>← Voltar</button>
+      <h1 class="a-titulo" tabindex="-1">Fechar um dia</h1>
+      <p class="a-dica">Nesse dia a página não mostra horários. As clientes já marcadas não são desmarcadas: o painel mostra quem são, para você avisar.</p>
+      <form class="a-cartao" id="form-fechar" novalidate>
+        <label class="campo">
+          <span class="campo__rotulo">Dia</span>
+          <input class="campo__entrada" id="fechar-data" type="date" required>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Até <span class="a-opcional">(só se for mais de um dia, como férias)</span></span>
+          <input class="campo__entrada" id="fechar-ate" type="date">
+        </label>
+        <p class="a-resumo" id="fechar-resumo" hidden></p>
+        <p class="aviso" id="aviso-fechar" role="alert" hidden></p>
+        <button class="btn btn--ouro btn--largo" type="submit">Fechar</button>
+      </form>
+    </section>
+
+    <!-- Abrir / mudar o horário de um dia -->
+    <section class="a-tela" id="tela-abrir" hidden>
+      <button class="a-voltar" type="button" data-voltar>← Voltar</button>
+      <h1 class="a-titulo" tabindex="-1">Abrir um dia ou mudar o horário</h1>
+      <p class="a-dica">Use para trabalhar num dia que normalmente é fechado, ou com um horário diferente só nesse dia. Nesse dia não tem pausa para almoço: se precisar, marque o almoço como um compromisso no Google Agenda.</p>
+      <form class="a-cartao" id="form-abrir" novalidate>
+        <label class="campo">
+          <span class="campo__rotulo">Dia</span>
+          <input class="campo__entrada" id="abrir-data" type="date" required>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Até <span class="a-opcional">(só se for mais de um dia)</span></span>
+          <input class="campo__entrada" id="abrir-ate" type="date">
+        </label>
+        <div class="a-duas">
+          <label class="campo">
+            <span class="campo__rotulo">Abre às</span>
+            <input class="campo__entrada" id="abrir-abre" type="time" step="300" value="08:00" required>
+          </label>
+          <label class="campo">
+            <span class="campo__rotulo">Fecha às</span>
+            <input class="campo__entrada" id="abrir-fecha" type="time" step="300" value="12:00" required>
+          </label>
+        </div>
+        <p class="a-resumo" id="abrir-resumo" hidden></p>
+        <p class="aviso" id="aviso-abrir" role="alert" hidden></p>
+        <button class="btn btn--ouro btn--largo" type="submit">Salvar este dia</button>
+      </form>
+    </section>
+
+    <!-- Horário da semana -->
+    <section class="a-tela" id="tela-semana" hidden>
+      <button class="a-voltar" type="button" data-voltar>← Voltar</button>
+      <h1 class="a-titulo" tabindex="-1">Horário da semana</h1>
+      <p class="a-dica">Os dias e horários de sempre. Para um dia só, use "Fechar um dia" ou "Abrir um dia".</p>
+      <div class="a-semana" id="lista-semana"></div>
+      <p class="aviso" id="aviso-semana" role="alert" hidden></p>
+      <div class="a-salvar"><button class="btn btn--ouro btn--largo" type="button" id="btn-salvar-semana">Salvar horário da semana</button></div>
+    </section>
+
+    <!-- Serviços e preços -->
+    <section class="a-tela" id="tela-servicos" hidden>
+      <button class="a-voltar" type="button" data-voltar>← Voltar</button>
+      <h1 class="a-titulo" tabindex="-1">Serviços e preços</h1>
+      <p class="a-dica">Mude o preço e o tempo de cada serviço. Desligue "Aparece na página" para esconder um serviço sem apagar.</p>
+      <div id="lista-servicos-painel"></div>
+      <button class="btn btn--claro btn--largo" type="button" id="btn-novo-servico">+ Novo serviço</button>
+      <p class="aviso" id="aviso-servicos" role="alert" hidden></p>
+      <div class="a-salvar"><button class="btn btn--ouro btn--largo" type="button" id="btn-salvar-servicos">Salvar serviços</button></div>
+    </section>
+
+    <!-- Trocar senha -->
+    <section class="a-tela" id="tela-senha" hidden>
+      <button class="a-voltar" type="button" data-voltar>← Voltar</button>
+      <h1 class="a-titulo" tabindex="-1">Trocar senha</h1>
+      <form class="a-cartao" id="form-senha" novalidate>
+        <label class="campo">
+          <span class="campo__rotulo">Senha atual</span>
+          <input class="campo__entrada" id="senha-atual" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Senha nova <span class="a-opcional">(pelo menos 6 letras ou números)</span></span>
+          <input class="campo__entrada" id="senha-nova" type="password" autocomplete="new-password" required>
+        </label>
+        <label class="campo">
+          <span class="campo__rotulo">Repita a senha nova</span>
+          <input class="campo__entrada" id="senha-repetida" type="password" autocomplete="new-password" required>
+        </label>
+        <p class="aviso" id="aviso-senha" role="alert" hidden></p>
+        <button class="btn btn--ouro btn--largo" type="submit">Trocar senha</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Aviso: clientes que ficam de fora -->
+  <div class="a-modal" id="modal-conflitos" role="dialog" aria-modal="true" aria-labelledby="conflitos-titulo" hidden>
+    <div class="a-modal__caixa">
+      <h2 class="a-modal__titulo" id="conflitos-titulo" tabindex="-1">Atenção</h2>
+      <p class="a-modal__texto" id="conflitos-texto"></p>
+      <ul class="a-compromissos" id="lista-conflitos"></ul>
+      <div class="a-modal__botoes" id="conflitos-botoes">
+        <button class="btn btn--ouro btn--largo" type="button" id="btn-conflitos-salvar">Salvar mesmo assim</button>
+        <button class="btn btn--claro btn--largo" type="button" id="btn-conflitos-voltar">Voltar sem salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="painel-regras.js"></script>
+  <script src="area-api.js"></script>
+  <script src="area.js"></script>
+</body>
+</html>
