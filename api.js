@@ -111,7 +111,9 @@
 
   window.criarApi = function (apiUrl) {
     var params = new URLSearchParams(location.search);
-    if (!apiUrl || params.has('demo')) return criarApiDemo(params.get('demo'));
+    // "?demo" só vale no computador de quem está testando — nunca no site publicado
+    var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (!apiUrl || (local && params.has('demo'))) return criarApiDemo(params.get('demo'));
     return criarApiReal(apiUrl);
   };
 })();

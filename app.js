@@ -46,20 +46,10 @@
   }
   function linkWhatsApp(msg) { return 'https://wa.me/' + estado.whatsapp + '?text=' + encodeURIComponent(msg); }
 
-  function digitos(v) { return String(v || '').replace(/\D/g, ''); }
-  function telefoneNacional(v) {
-    var d = digitos(v);
-    if (d.length === 13 && d.indexOf('55') === 0) d = d.slice(2);
-    return d;
-  }
-  function telefoneValido(v) { var d = telefoneNacional(v); return d.length === 11 && d[2] === '9' && d[0] !== '0'; }
-  function mascaraTelefone(v) {
-    var d = telefoneNacional(v).slice(0, 11);
-    if (d.length <= 2) return d.length ? '(' + d : '';
-    if (d.length <= 3) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
-    if (d.length <= 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 3) + ' ' + d.slice(3);
-    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 3) + ' ' + d.slice(3, 7) + '-' + d.slice(7);
-  }
+  // Regras do telefone ficam em telefone.js (as mesmas do servidor, testadas em tests/telefone.test.js)
+  var telefoneNacional = window.JDTelefone.nacional;
+  var telefoneValido = window.JDTelefone.valido;
+  var mascaraTelefone = window.JDTelefone.mascara;
   function nomeValido(v) {
     var n = String(v || '').replace(/\s+/g, ' ').trim();
     return n.length >= 2 && n.length <= 60 && /[a-zA-ZÀ-ÿ]/.test(n) ? n : null;
