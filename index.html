@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Julieta Depil — Agende seu horário</title>
+  <meta name="description" content="Depilação, sobrancelhas, unhas e cabelo em Petrolina-PE. Veja os valores e agende seu horário online.">
+  <meta name="theme-color" content="#1d1a17">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Julieta Depil — Agende seu horário">
+  <meta property="og:description" content="Depilação, sobrancelhas, unhas e cabelo em Petrolina-PE. Veja os valores e agende online.">
+  <meta property="og:url" content="https://agrosyntese.github.io/julieta-depil/">
+  <meta property="og:image" content="https://agrosyntese.github.io/julieta-depil/img/compartilhar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icone-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fontes/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#servicos">Pular para os serviços</a>
+
+  <header class="topo">
+    <div class="topo__conteudo">
+      <img class="topo__logo" src="img/logo-arco.svg" alt="" width="124" height="161">
+      <h1 class="marca"><img src="img/nome-arco.svg" alt="Julieta Depil" width="290" height="29"></h1>
+      <p class="lema">depilação · sobrancelhas · unhas</p>
+      <p class="local">Petrolina · PE</p>
+      <div class="topo__acoes">
+        <a class="btn btn--ouro" href="#servicos" data-acao="ir-servicos">
+          <svg class="btn__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>
+          Agendar horário
+        </a>
+        <a class="btn btn--contorno" data-whatsapp="duvida" href="https://wa.me/5587988321134" target="_blank" rel="noopener">
+          <svg class="btn__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <p class="topo__nota">Agende em menos de 1 minuto · Pagamento no salão</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="servicos" class="servicos" aria-labelledby="titulo-servicos">
+      <p class="sobretitulo">Passo 1 de 3</p>
+      <h2 id="titulo-servicos" class="titulo">Serviços e valores</h2>
+      <p class="dica">Toque para escolher. Pode marcar mais de um: o tempo e o valor somam sozinhos.</p>
+      <div id="lista-servicos" class="lista-servicos" aria-busy="true">
+        <div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div>
+        <div class="esqueleto"></div><div class="esqueleto"></div>
+      </div>
+    </section>
+
+    <section class="garantias" aria-label="Como funciona">
+      <div class="garantia">
+        <span class="garantia__num">1</span>
+        <p><strong>Escolha os serviços</strong> com os valores na tela.</p>
+      </div>
+      <div class="garantia">
+        <span class="garantia__num">2</span>
+        <p><strong>Veja só os horários livres</strong> da agenda da Julieta.</p>
+      </div>
+      <div class="garantia">
+        <span class="garantia__num">3</span>
+        <p><strong>Confirme</strong> e seu horário já fica reservado.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img class="rodape__selo" src="img/selo-borboleta.svg" alt="" width="84" height="84">
+    <p class="rodape__marca"><img src="img/nome-borboleta.svg" alt="Julieta Depil" width="190" height="34"></p>
+    <p class="rodape__linha">Rua Ariston Melo, 15A · Petrolina – PE</p>
+    <p class="rodape__links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Ariston%20Melo%2015A%20Petrolina%20PE" target="_blank" rel="noopener">Como chegar</a>
+      <span aria-hidden="true">·</span>
+      <a data-whatsapp="duvida" href="https://wa.me/5587988321134" target="_blank" rel="noopener">(87) 9 8832-1134</a>
+    </p>
+    <p class="rodape__pagamento">Pix · Dinheiro · Cartão</p>
+  </footer>
+
+  <!-- Barra fixa com o pedido -->
+  <div class="barra" id="barra" aria-hidden="true">
+    <div class="barra__resumo" aria-live="polite">
+      <span class="barra__qtd" id="barra-qtd">1 serviço · 10 min</span>
+      <span class="barra__total" id="barra-total">R$ 14,00</span>
+    </div>
+    <button class="btn btn--ouro barra__btn" type="button" id="btn-escolher-horario">Escolher horário</button>
+  </div>
+
+  <!-- Passo 2: dia e hora -->
+  <section class="painel" id="painel-horario" aria-labelledby="titulo-horario" hidden>
+    <header class="painel__topo">
+      <button class="voltar" type="button" data-acao="voltar" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="passos" aria-hidden="true"><i class="feito"></i><i class="atual"></i><i></i></div>
+      <span class="painel__passo">Passo 2 de 3</span>
+    </header>
+    <div class="painel__corpo">
+      <h2 id="titulo-horario" class="titulo" tabindex="-1">Escolha o dia e o horário</h2>
+      <p class="pedido-resumo" id="resumo-horario"></p>
+      <div class="dias-wrap">
+        <div class="dias" id="dias" role="radiogroup" aria-label="Dia"></div>
+      </div>
+      <p class="dia-titulo" id="dia-titulo"></p>
+      <div id="horarios" class="horarios" aria-live="polite"></div>
+    </div>
+    <footer class="painel__rodape">
+      <button class="btn btn--ouro btn--largo" type="button" id="btn-continuar" disabled>Continuar</button>
+    </footer>
+  </section>
+
+  <!-- Passo 3: dados -->
+  <section class="painel" id="painel-dados" aria-labelledby="titulo-dados" hidden>
+    <header class="painel__topo">
+      <button class="voltar" type="button" data-acao="voltar" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="passos" aria-hidden="true"><i class="feito"></i><i class="feito"></i><i class="atual"></i></div>
+      <span class="painel__passo">Passo 3 de 3</span>
+    </header>
+    <form class="painel__corpo" id="form-dados" novalidate>
+      <h2 id="titulo-dados" class="titulo" tabindex="-1">Seus dados</h2>
+      <div class="cartao-resumo" id="cartao-resumo"></div>
+      <label class="campo">
+        <span class="campo__rotulo">Seu nome</span>
+        <input class="campo__entrada" id="nome" name="nome" type="text" autocomplete="name" autocapitalize="words" maxlength="60" required>
+        <span class="campo__erro" id="erro-nome"></span>
+      </label>
+      <label class="campo">
+        <span class="campo__rotulo">Seu WhatsApp (com DDD)</span>
+        <input class="campo__entrada" id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(87) 9 0000-0000" maxlength="17" required>
+        <span class="campo__erro" id="erro-telefone"></span>
+      </label>
+      <label class="isca" aria-hidden="true">Site <input name="site" id="site" type="text" tabindex="-1" autocomplete="off"></label>
+      <p class="nota-pagamento">O pagamento é feito no salão: Pix, dinheiro ou cartão.</p>
+      <div class="aviso" id="aviso-dados" hidden></div>
+    </form>
+    <footer class="painel__rodape">
+      <button class="btn btn--ouro btn--largo" type="submit" form="form-dados" id="btn-confirmar">Confirmar agendamento</button>
+    </footer>
+  </section>
+
+  <!-- Pronto -->
+  <section class="painel painel--escuro" id="painel-pronto" aria-labelledby="titulo-pronto" hidden>
+    <div class="painel__corpo pronto">
+      <img class="pronto__selo" src="img/selo-borboleta-animado.svg" alt="" width="148" height="148">
+      <h2 id="titulo-pronto" class="pronto__titulo" tabindex="-1">Agendado!</h2>
+      <p class="pronto__sub">Seu horário já está na agenda da Julieta.</p>
+      <div class="pronto__cartao" id="pronto-cartao"></div>
+      <a class="btn btn--ouro btn--largo" id="btn-confirmar-whatsapp" href="#" target="_blank" rel="noopener">
+        <svg class="btn__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+        Confirmar no WhatsApp
+      </a>
+      <a class="btn btn--contorno btn--largo" id="btn-salvar-agenda" href="#" target="_blank" rel="noopener">Salvar na minha agenda</a>
+      <button class="link-claro" type="button" data-acao="inicio">Voltar ao início</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
